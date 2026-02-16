@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>EV Vehicle Classifier</title>
+
+    <style>
+        /* ===== Animated Dark Neon Background ===== */
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at 20% 20%, #1f1c2c, #0f2027);
+            overflow: hidden;
+        }
+
+        /* Floating glowing circles */
+        body::before,
+        body::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: 0;
+        }
+
+        body::before {
+            width: 400px;
+            height: 400px;
+            background: #00f5ff;
+            top: -100px;
+            left: -100px;
+            opacity: 0.6;
+        }
+
+        body::after {
+            width: 350px;
+            height: 350px;
+            background: #ff00cc;
+            bottom: -120px;
+            right: -120px;
+            opacity: 0.6;
+        }
+
+        /* ===== Glass Card ===== */
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 450px;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 40px rgba(0, 255, 255, 0.3);
+        }
+
+        h2 {
+            color: white;
+            font-size: 28px;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        /* ===== File Input ===== */
+        input[type="file"] {
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            margin: 20px 0;
+            border: none;
+            width: 100%;
+        }
+
+        /* ===== Modern Glow Button ===== */
+        input[type="submit"] {
+            border: none;
+            padding: 14px 35px;
+            border-radius: 50px;
+            font-size: 16px;
+            color: white;
+            cursor: pointer;
+            background: linear-gradient(45deg, #00f5ff, #ff00cc);
+            box-shadow: 0 0 15px #00f5ff;
+            transition: 0.4s ease;
+        }
+
+        input[type="submit"]:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 25px #ff00cc;
+        }
+
+        /* ===== Result Text ===== */
+        .result {
+            margin-top: 20px;
+            color: #00f5ff;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        /* ===== Image Styling ===== */
+        img {
+            margin-top: 20px;
+            border-radius: 15px;
+            width: 320px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Subtle floating animation */
+        .container {
+            animation: float 5s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>⚡ EV Vehicle Classifier</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="image" required>
+            <br>
+            <input type="submit" value="Upload & Predict">
+        </form>
+
+        <h1 class="result">{{result}}</h1>
+
+        <img src="/static/test.jpg">
+    </div>
+
+</body>
+
+</html>
